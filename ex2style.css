@@ -1,0 +1,449 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --secondary: #f43f5e;
+    --dark: #0f172a;
+    --darker: #020617;
+    --light: #f8fafc;
+    --gray: #94a3b8;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+body {
+    background-color: var(--darker);
+    color: var(--light);
+    padding: 20px;
+    min-height: 100vh;
+    background-image: linear-gradient(to bottom right, var(--darker), var(--dark));
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><circle cx="50" cy="50" r="40" stroke="white" stroke-width="10" fill="none" /></svg>');
+    background-size: 200px;
+    opacity: 0.1;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.search-container {
+    display: flex;
+    margin: 20px 0;
+    gap: 10px;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+    background-color: #334155;
+    color: var(--light);
+    font-size: 1rem;
+}
+
+.search-container button {
+    padding: 12px 20px;
+    border-radius: 5px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.booking-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.form-section {
+    flex: 1;
+    min-width: 300px;
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.seating-section {
+    flex: 2;
+    min-width: 400px;
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #93c5fd;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+}
+
+h3 {
+    font-size: 1.4rem;
+    margin: 25px 0 15px;
+    color: #93c5fd;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+    background-color: #334155;
+    color: var(--light);
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+}
+
+button.secondary {
+    background-color: var(--secondary);
+}
+
+button.secondary:hover {
+    background-color: #e11d48;
+}
+
+.screen {
+    text-align: center;
+    margin-bottom: 30px;
+    perspective: 100px;
+}
+
+.screen-label {
+    display: inline-block;
+    background: linear-gradient(to top, #4b5563, #9ca3af);
+    padding: 5px 40px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.screen-display {
+    height: 10px;
+    background-color: #93c5fd;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 -3px 10px #60a5fa;
+    margin-bottom: 30px;
+}
+
+.seating-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.seat {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #16a34a;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.seat:hover {
+    background-color: #22c55e;
+    transform: scale(1.05);
+}
+
+.seat.selected {
+    background-color: var(--primary);
+}
+
+.seat.booked {
+    background-color: var(--danger);
+    cursor: not-allowed;
+}
+
+.seat.vip {
+    background-color: var(--warning);
+}
+
+.seat-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.info-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+}
+
+.available {
+    background-color: #16a34a;
+}
+
+.selected-info {
+    background-color: var(--primary);
+}
+
+.booked-info {
+    background-color: var(--danger);
+}
+
+.vip-info {
+    background-color: var(--warning);
+}
+
+.summary {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #334155;
+}
+
+.total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #93c5fd;
+}
+
+.discount {
+    color: var(--success);
+}
+
+.payment-section {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.payment-options {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.payment-option {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    padding: 15px;
+    border: 2px solid #334155;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+}
+
+.payment-option.selected {
+    border-color: var(--primary);
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+.payment-option i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.payment-form {
+    display: none;
+    background-color: #334155;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.payment-form.active {
+    display: block;
+}
+
+.payment-timer {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: rgba(239, 68, 68, 0.2);
+    border-radius: 8px;
+}
+
+.coupon-section {
+    background-color: #1e293b;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.coupon-form {
+    display: flex;
+    gap: 10px;
+}
+
+.coupon-form input {
+    flex: 1;
+}
+
+.coupon-form button {
+    width: auto;
+}
+
+.coupon-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.success {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: var(--success);
+}
+
+.error {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--dark);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+    color: var(--success);
+    border: none;
+    margin-bottom: 15px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.modal-buttons button {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .booking-container {
+        flex-direction: column;
+    }
+    
+    .seating-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .payment-options {
+        flex-direction: column;
+    }
+}
+    
